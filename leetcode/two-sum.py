@@ -1,7 +1,7 @@
 class Solution(object):
     def twoSum(self, nums, target):
-        hashMap = set(nums)
-
-        for x in range(len(nums)):
-            if target - nums[x] in hashMap and x != nums.index(target - nums[x]): 
-                return [x, nums.index(target - nums[x])]
+        seen = []
+        for x in range(len(nums)): 
+            if target - nums[x] in seen: 
+                return x, seen.index(target - nums[x])
+            seen.append(nums[x])
