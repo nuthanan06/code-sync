@@ -1,15 +1,15 @@
 class Solution(object):
     def productExceptSelf(self, nums):
+        prefix = 1
+        answer = len(nums) * [1]
         
-        leftMult = 1
-        newList = [1] * len(nums)
-        for x in range(len(nums)):
-            newList[x] = leftMult
-            leftMult *= nums[x]
-    
-        rightMult = 1
-        for x in range(len(nums)):
-            newList[len(nums) - x - 1] *= rightMult
-            rightMult *= nums[len(nums) - x - 1]
+        for num in range(len(nums)): 
+            answer[num] *= prefix
+            prefix *= nums[num]
         
-        return newList
+        suffix = 1
+        for num in range(len(nums) - 1, -1, -1):
+            answer[num] *= suffix
+            suffix *= nums[num]
+        
+        return answer
