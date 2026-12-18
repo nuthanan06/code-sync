@@ -1,12 +1,12 @@
 class Solution(object):
     def twoSum(self, numbers, target):
-       leftPointer = 0
-       rightPointer = len(numbers) - 1
-
-       while (leftPointer < rightPointer):
-        if numbers[leftPointer] + numbers[rightPointer] == target:
-            return [leftPointer + 1, rightPointer + 1]
-        elif numbers[leftPointer] + numbers[rightPointer] > target:
-            rightPointer -= 1
-        else:
-            leftPointer += 1
+        left = 0
+        right = len(numbers) - 1
+        while left <= right:
+            value = numbers[left] + numbers[right]
+            if target == value: 
+                return [left + 1, right + 1]
+            elif target > value: 
+                left += 1
+            else:
+                right -= 1
