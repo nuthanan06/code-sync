@@ -1,22 +1,26 @@
-class Solution:
+class Solution(object):
     def isValidSudoku(self, board):
         rows = [set() for _ in range(9)]
-        cols = [set() for _ in range(9)]
-        boxes = [set() for _ in range(9)]
+        columns = [set() for _ in range(9)]
+        boards = [[set() for _ in range(3)] for _ in range(3)]
 
-        for i in range(9):
-            for j in range(9):
-                c = board[i][j]
-                if c == ".":
+        for row_field in range(len(board)):
+            for column_field in range(len(board[row_field])):
+                value = board[row_field][column_field]
+
+                if value == ".":
                     continue
 
-                box_idx = (i // 3) * 3 + (j // 3)
+                square_row = row_field // 3
+                square_column = column_field // 3
 
-                if c in rows[i] or c in cols[j] or c in boxes[box_idx]:
+                if value in rows[row_field] or value in columns[column_field] or value in boards[square_row][square_column]:
                     return False
+                
 
-                rows[i].add(c)
-                cols[j].add(c)
-                boxes[box_idx].add(c)
-
+                rows[row_field].add(value)
+                columns[column_field].add(value)
+                boards[square_row][square_column].add(value)
+            
+        
         return True
