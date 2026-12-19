@@ -1,29 +1,32 @@
 class Solution(object):
     def threeSum(self, nums):
-        noDupes = []
-        nums = sorted(nums) # O(log n)
+        values = set()
+        nums.sort()
 
-        for x in range(len(nums)):
-            if nums[x] > 0:
+        for fixed_idx in range(len(nums) - 2): 
+            left = fixed_idx + 1
+            right = len(nums) - 1
+            fixed = nums[fixed_idx]
+            if fixed > 0: 
                 break
 
-            if x > 0 and nums[x] == nums[x - 1]:
+            if (fixed_idx > 0 and fixed == nums[fixed_idx - 1]): 
                 continue
 
-            left = x + 1
-            right = len(nums) - 1
+
             while left < right: 
-                if nums[left] + nums[right] + nums[x] == 0:
-                    noDupes.append((nums[x], nums[left], nums[right]))
-                    right -= 1
+                summ = nums[left] + nums[right] + fixed
+                if summ == 0: 
+                    values.add((fixed, nums[left], nums[right]))
                     left += 1
-                    while nums[right] == nums[right + 1] and left < right: 
-                        right -= 1
-                    while nums[left] == nums[left - 1] and left < right:  
+                    right -= 1
+
+                    while left < right and nums[left] == nums[left - 1]:
                         left += 1
-                elif nums[left] + nums[right] + nums[x] > 0: 
-                    right -= 1
-                else:
+
+                elif summ < 0:
                     left += 1
-            
-        return noDupes
+                else:
+                    right -= 1
+        
+        return list(values)
