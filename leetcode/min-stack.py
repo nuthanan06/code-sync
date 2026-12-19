@@ -1,29 +1,28 @@
 class MinStack(object):
 
     def __init__(self):
-        self.array = []
-
-    def push(self, val):
-        if (len(self.array) > 0): 
-            self.array.append((val, min(self.array[-1][1],val)))
-        else: 
-            self.array.append((val, val))
+        self.stack = []
         
 
+    def push(self, value):
+        if len(self.stack) == 0: 
+            self.stack.append((value, value))
+        else:
+            self.stack.append((value, min(self.stack[-1][1], value)))
+
     def pop(self):
-        val = self.array.pop()
-        return val[0]        
+        self.stack.pop()
 
     def top(self):
-        return self.array[-1][0]        
+        return self.stack[-1][0]        
 
     def getMin(self):
-        return self.array[-1][1]        
+        return self.stack[-1][1]                
 
 
 # Your MinStack object will be instantiated and called as such:
 # obj = MinStack()
-# obj.push(val)
+# obj.push(value)
 # obj.pop()
 # param_3 = obj.top()
 # param_4 = obj.getMin()
