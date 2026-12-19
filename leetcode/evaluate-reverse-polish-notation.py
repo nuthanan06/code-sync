@@ -1,24 +1,21 @@
 class Solution(object):
     def evalRPN(self, tokens):
-        numStack = []
-        for x in tokens: 
-            if x == '+': 
-                num1 = numStack.pop()
-                num2 = numStack.pop()
-                numStack.append(num1 + num2)
-            elif x == '-': 
-                num1 = numStack.pop()
-                num2 = numStack.pop()
-                numStack.append(num2 - num1)
-            elif x == '*':
-                num1 = numStack.pop()
-                num2 = numStack.pop()
-                numStack.append(num1 * num2)
-            elif x == '/':
-                num1 = numStack.pop()
-                num2 = numStack.pop()
-                numStack.append(int(float(num2)/num1))
-            else: 
-                numStack.append(int(x))
+        stack = []
 
-        return numStack[-1]
+        for token in tokens: 
+            if token == "+" or token == "*" or token == "/" or token == "-": 
+                number1 = stack.pop()
+                number2 = stack.pop()
+                if token == "+": 
+                    stack.append(number2 + number1)
+                if token == "*":
+                    stack.append(number2 * number1)
+                if token == "/":
+                    stack.append(int(float(number2)/number1))
+                if token == "-":
+                    stack.append(number2 - number1)
+            
+            else:
+                stack.append(int(token))
+        
+        return stack[-1]
