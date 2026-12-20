@@ -1,12 +1,13 @@
 class Solution(object):
     def dailyTemperatures(self, temperatures):
-        indexes = []
-        newTemp = [0] * len(temperatures)
-        for index, x in enumerate(temperatures):
-            while indexes and temperatures[indexes[-1]] < x:
-                curr = indexes.pop()
-                newTemp[curr] = index - curr
+        answer = [0] * len(temperatures)
+        stack = []
 
-            indexes.append(index)
+        for idx in range(len(temperatures)):
+            while stack and temperatures[stack[-1]] < temperatures[idx]:
+                pop_idx = stack.pop()
+                answer[pop_idx] = idx - pop_idx
+            
+            stack.append(idx)
         
-        return newTemp
+        return answer
