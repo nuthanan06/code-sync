@@ -2,31 +2,27 @@ class Solution(object):
     def searchMatrix(self, matrix, target):
         left = 0
         right = len(matrix) - 1
-        newMatrix = []
+
         while left < right: 
-            middle = (left + right)//2
-            if (matrix[middle][0] == target):
+            mid = (left + right)//2 
+            if matrix[mid][-1] < target: 
+                left = mid + 1
+            elif matrix[mid][-1] > target:
+                right = mid
+            else:
                 return True
-            elif(matrix[middle][0] <= target and target <= matrix[middle][-1]):
-                newMatrix = matrix[middle]
-                break
-            elif (matrix[middle][0] < target):
-                left = middle + 1
-            else: 
-                right = middle - 1
-
-        if len(newMatrix) == 0: 
-            newMatrix = matrix[left]
         
-        left = 0 
-        right = len(newMatrix) - 1
-        while left <= right: 
-            middle = (left + right)//2
-            if (newMatrix[middle] == target):
-                return True
-            elif (newMatrix[middle] < target):
-                left = middle + 1
-            else: 
-                right = middle - 1
+        array = matrix[left]
+        left = 0
+        right = len(array) - 1
 
+        while left <= right: 
+            mid = (left + right)//2 
+            if array[mid] > target: 
+                right = mid - 1
+            elif array[mid] < target:
+                left = mid + 1
+            else:
+                return True
+        
         return False
