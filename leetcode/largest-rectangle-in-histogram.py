@@ -1,18 +1,18 @@
 class Solution(object):
     def largestRectangleArea(self, heights):
+        heights = heights + [0]
         stack = []
-        maxArea = 0
-        for index, x in enumerate(heights):
-            start = index
-            while stack and stack[-1][1] > x:
-                pair = stack.pop()
-                maxArea = max(maxArea, (index - pair[0]) * pair[1])
-                start = pair[0]
-        
-        
-            stack.append((start, x))
-        
-        for i, h in stack:
-            maxArea = max(maxArea, h * (len(heights) - i))
+        max_area = 0
+        for idx, height in enumerate(heights): 
+            while stack and heights[stack[-1]] > height:
+                popped_idx = stack.pop()
+                if stack: 
+                    max_area = max(max_area, heights[popped_idx] * (idx - stack[-1] - 1))
+                else:
+                    max_area = max(max_area, heights[popped_idx] * (idx))
 
-        return maxArea
+            
+            stack.append(idx)
+        
+        
+        return max_area
