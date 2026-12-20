@@ -1,16 +1,16 @@
 class Solution(object):
-    def generateParenthesis(self, n):
-        currList = []
-        def recur(numberOpen, numberClose, currString): 
-            if numberOpen < n:
-                newString = currString + "("
-                recur(numberOpen + 1, numberClose, newString)
-            if numberClose < n and numberOpen > numberClose:
-                newString = currString + ")"  
-                recur(numberOpen, numberClose + 1, newString)
-            if (len(currString) == (2 * n)): 
-                currList.append(currString)
-
+    def generateParenthesis(self, n):   
+        parentheses_list = []
+        def recurse(curr_str, forward_bracket_counter, backward_bracket_counter):
+            if len(curr_str) == 2 * n: 
+                parentheses_list.append(curr_str)
+                return
+            
+            if len(curr_str) != 0 and backward_bracket_counter < forward_bracket_counter:
+                recurse(curr_str + ")", forward_bracket_counter, backward_bracket_counter + 1)
+            
+            if forward_bracket_counter < n: 
+                recurse(curr_str + "(", forward_bracket_counter + 1, backward_bracket_counter)
         
-        recur(1, 0, "(")
-        return currList
+        recurse("", 0, 0)
+        return parentheses_list
