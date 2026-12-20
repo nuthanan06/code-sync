@@ -1,15 +1,14 @@
 class Solution(object):
     def carFleet(self, target, position, speed):
-        time = []
-        for x in range(len(position)):
-            time.append((position[x], float(target - position[x])/speed[x]))
-        
-        newList = sorted(time, key=lambda item: item[0], reverse=True)
-        fleets = 0
-        prevTime = 0
-        for x in newList: 
-            if prevTime < x[1]: 
-                fleets += 1
-            prevTime = max(prevTime, x[1])
-        
-        return fleets
+        times = [ (position[x], float((target - position[x]))/speed[x]) for x in range(len(position))]
+        fleet_count = 1
+        times.sort(key=lambda x: -x[0])
+
+        slowest = times[0][1]
+        for __, time in times:
+            if slowest < time:
+                fleet_count += 1
+                slowest = time
+            
+
+        return fleet_count
