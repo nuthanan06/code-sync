@@ -1,36 +1,26 @@
 class Solution(object):
     def minWindow(self, s, t):
+        char_dict = defaultdict(int)
+        for char in t:
+            char_dict[char] += 1
+
         left = 0
-        right = 0
-        maxLeft = 0
-        maxRight = float('inf')
+        best_len = float('inf')
 
-        mainDict = {}
-        for x in t:
-            mainDict[x] = mainDict.get(x, 0) + 1
+        for right, char in enumerate(s): 
 
-        missing = len(t)
+            if char in char_dict: 
+                char_dict[char] -= 1
+            
+            while min(char_dict.values()) <= 0 and max(char_dict.values()) == 0:
+                if s[left] in char_dict:
+                    char_dict[s[left]] += 1
 
-        while right < len(s):
-            if s[right] in mainDict:
-                if mainDict[s[right]] > 0:
-                    missing -= 1
-                mainDict[s[right]] -= 1
-            right += 1
-
-            # shrink window
-            while missing == 0:
-                if maxRight - maxLeft > right - left:
-                    maxRight = right
-                    maxLeft = left
-
-                if s[left] in mainDict:
-                    mainDict[s[left]] += 1
-                    if mainDict[s[left]] > 0:
-                        missing += 1
+                if right - left + 1 < best_len:
+                    best_len = right - left + 1
+                    index = [left, right]
                 left += 1
-
-        if maxRight == float('inf'):
+        
+        if best_len == float('inf'):
             return ""
-
-        return s[maxLeft:maxRight]
+        return s[index[0]:index[1]+1]
