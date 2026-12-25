@@ -1,24 +1,17 @@
 class Solution(object):
     def maxSlidingWindow(self, nums, k):
-        if k == 1:
-            return nums
-        outputList = [x for x in range(len(nums) - k + 1)]
+        result = []
         queue = deque()
-        left = 0 
-        right = 0
-        while right < len(nums): 
-            #dealing with right pointer
-            while len(queue) != 0 and nums[queue[-1]] < nums[right]: 
-                queue.pop()
-            queue.append(right)
 
-            #append max and shift left
-            if right - left == k - 1:
-                outputList[right - k + 1] = nums[queue[0]]
-                while queue[0] <= left:
-                    queue.popleft()
-                left += 1
-            
-            right += 1
-        
-        return outputList
+        for index, num in enumerate(nums):
+            while queue and queue[-1][0] < num:
+                queue.pop()
+            queue.append((num, index))
+
+            if queue[0][1] == index - k:
+                queue.popleft()
+
+            if index >= k - 1:
+                result.append(queue[0][0])
+
+        return result
