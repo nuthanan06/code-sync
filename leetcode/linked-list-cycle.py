@@ -6,11 +6,12 @@
 
 class Solution(object):
     def hasCycle(self, head):
-        left = head
-        right = head
-        while right != None and right.next != None:
-            left = left.next
-            right = right.next.next
-            if left == right:
+        slow = head
+        fast = head
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+            if slow == fast: 
                 return True
+
         return False
