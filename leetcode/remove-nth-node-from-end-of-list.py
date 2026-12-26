@@ -5,27 +5,19 @@
 #         self.next = next
 class Solution(object):
     def removeNthFromEnd(self, head, n):
-        counter = 0        
-        
-        #find length of array
         curr = head
-        counter = 0
+        stack = []
         while curr:
-            counter += 1
+            stack.append(curr) 
             curr = curr.next
-        #remove 
-        newN = counter - n
-        if newN == 0: 
+        
+        curr = None
+        for _ in range(n):
+            curr = stack.pop()
+        
+        if len(stack) > 0:
+            stack[-1].next = curr.next
+        
+        if len(stack) == 0:
             return head.next
-        
-        counter = 0 
-        prev = None
-        curr = head
-        while curr and counter < newN: 
-            prev = curr
-            curr = curr.next
-            counter += 1
-        
-        prev.next = curr.next
-        curr.next = None
         return head
