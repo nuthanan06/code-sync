@@ -9,20 +9,26 @@ class Node:
 
 class Solution(object):
     def copyRandomList(self, head):
-        if not head:
-            return None
-        
-        mappings = {}
+        node_mapping = {}
+        new = round2 = round3 = Node(0)
+        curr = head
 
-        curr = head
-        while curr:
-            mappings[curr] = Node(curr.val)
+        while curr: 
+            new.next = Node(curr.val)
+            new = new.next
+
+            node_mapping[curr] = new
             curr = curr.next
         
-        curr = head
-        while curr:
-            mappings[curr].next = mappings.get(curr.next)
-            mappings[curr].random = mappings.get(curr.random)
-            curr = curr.next
+        new_curr = head
+        round2 = round2.next
+        while new_curr:
+            if new_curr.random:
+                round2.random = node_mapping[new_curr.random]
+            else:
+                new_curr.random = None
+            
+            new_curr = new_curr.next
+            round2 = round2.next
         
-        return mappings[head]
+        return round3.next
