@@ -5,18 +5,13 @@
 #         self.next = next
 class Solution(object):
     def reverseList(self, head):
-        if head == None:
-            return 
-        if head.next == None: 
-            return head
-        
-        currNode = head
-        prev = None 
+        prev = None
+        curr = head
+        while curr: 
+            temp = curr.next
+            curr.next = prev
 
-        while currNode != None: 
-            temp = currNode.next
-            currNode.next = prev
-            prev = currNode
-            currNode = temp
+            prev = curr
+            curr = temp
         
         return prev
