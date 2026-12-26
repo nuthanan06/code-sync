@@ -1,7 +1,6 @@
 class Solution(object):
     def findDuplicate(self, nums):
-        slow = nums[0]
-        fast = nums[0]
+        slow = fast = nums[0]
 
         while True:
             slow = nums[slow]
