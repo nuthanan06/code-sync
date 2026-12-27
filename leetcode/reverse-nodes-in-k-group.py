@@ -3,32 +3,46 @@
 #     def __init__(self, val=0, next=None):
 #         self.val = val
 #         self.next = next
-
 class Solution(object):
     def reverseKGroup(self, head, k):
-        dummy = ListNode(0, head)
-        groupPrev = dummy
-        while True:
-            kth = self.getKth(groupPrev, k)
-            if not kth:
-                break
-            groupNext = kth.next
-            prev = groupNext
-            curr = groupPrev.next
-            while curr != groupNext:
+
+        def reverseLinkedList(start, end): 
+            prev = None
+            curr = tail = start
+
+            while curr != end: 
                 temp = curr.next
                 curr.next = prev
+
                 prev = curr
                 curr = temp
+            
+            curr.next = prev
+            return (curr, tail)
+        
+        start = head
+        end = head
+        counter = 1
+        head_of_list = None
+        prev_tail = None
 
-            temp = groupPrev.next
-            groupPrev.next = kth
-            groupPrev = temp
+        while end:
+            if counter == k:
+                temp = end.next
+                curr_list, tail_list = reverseLinkedList(start, end)
+                tail_list.next = temp
 
-        return dummy.next
+                if prev_tail:
+                    prev_tail.next = curr_list
+                else:
+                    head_of_list = curr_list
 
-    def getKth(self, curr, k):
-        while curr and k > 0:
-            curr = curr.next
-            k -= 1
-        return curr
+                prev_tail = tail_list
+                start = temp
+                end = temp
+                counter = 1
+            else:
+                end = end.next
+                counter += 1
+
+        return head_of_list
